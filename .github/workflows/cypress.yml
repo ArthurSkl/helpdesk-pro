@@ -110,13 +110,17 @@ jobs:
           npm run dev -- --host 127.0.0.1 --port 5173 &
           npx cypress verify
           for i in $(seq 1 30); do
-            if curl -s http://127.0.0.1:5173 > /dev/null; then
-              echo "Frontend is ready!"
+            if curl -sf http://127.0.0.1:3001/test-db > /dev/null && curl -sf http://127.0.0.1:5173 > /dev/null; then
+              echo "Backend and Frontend are ready!"
               break
+            fi
+            if [ "$i" -eq 30 ]; then
+              echo "Timeout waiting for backend/frontend"
+              exit 1
             fi
             sleep 1
           done
-          npx cypress run --browser chrome --config baseUrl=http://127.0.0.1:5173
+          npx cypress run --browser electron --config baseUrl=http://127.0.0.1:5173
         env:
           PGHOST: localhost
           PGPORT: 5432
