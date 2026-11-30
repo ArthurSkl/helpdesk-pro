@@ -54,10 +54,12 @@ const Ticket = {
 
       await client.query('COMMIT');
 
-      const fullResult = await pool.query(BASE_SELECT + 'WHERE t.id = $1', [ticket.id]);
+      const fullResult = await client.query(BASE_SELECT + 'WHERE t.id = $1', [ticket.id]);
       return fullResult.rows[0];
     } catch (error) {
-      await client.query('ROLLBACK');
+      try {
+        await client.query('ROLLBACK');
+      } catch (_) {}
       throw error;
     } finally {
       client.release();
