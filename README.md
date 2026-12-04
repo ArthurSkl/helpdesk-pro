@@ -1,5 +1,9 @@
 # HelpDesk Pro
 
+[![Cypress CI](https://github.com/ArthurSkl/helpdesk-pro/actions/workflows/cypress.yml/badge.svg)](https://github.com/ArthurSkl/helpdesk-pro/actions/workflows/cypress.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-0EA5E9?logo=vercel&logoColor=white)](https://helpdesk-pro-chi.vercel.app)
+[![Load Tests k6](https://img.shields.io/badge/Performance%20Tests-Grafana%20k6-7D64FF?logo=k6&logoColor=white)](https://github.com/ArthurSkl/testes-carga-performance-k6)
+
 Sistema web de gerenciamento de chamados desenvolvido como projeto de portfólio e entrevista técnica. O projeto foi estruturado para demonstrar conhecimentos em desenvolvimento full stack, incluindo autenticação, controle de sessão, CRUD completo, integração com API REST, proteção de rotas, testes end-to-end e organização de frontend e backend em camadas separadas.
 
 ***
